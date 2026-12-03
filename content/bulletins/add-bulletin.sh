@@ -38,4 +38,4 @@ mkdir -p "${pdfName}"
 
 )
 
-rclone move "${pdf}" "${RCLONE_CONNECTION_STRING:-b2}:ololc-bucket/bulletins"
+rclone move "${pdf}" "${RCLONE_CONNECTION_STRING:-b2}:ololc-bucket/website/bulletins"
