@@ -1,5 +1,5 @@
 liturgy:
-  word: 48
+  word: 521
   anaphora: 835
 
   word-docs:
@@ -84,6 +84,23 @@ liturgy:
             14th: '14th Sunday of Pentecost Readings.pdf'
             15th: '15th Sunday of Pentecost Readings.pdf'
 
+
+        521:
+          file: 'Pentecost Wednesday B.pdf'
+          readings:
+            3rd: '3rd Sunday.pdf'
+            4th: '4th Sunday.pdf'
+            5th: '5th Sunday.pdf'
+            6th: '6th Sunday.pdf'
+            7th: '7th Sunday.pdf'
+            8th: '8th Sunday.pdf'
+            9th: '9th Sunday.pdf'
+            10th: '10th Sunday.pdf'
+            11th: '11th Sunday.pdf'
+            12th: '12th Sunday.pdf'
+            13th: '13th Sunday of Pentecost Readings.pdf'
+            14th: '14th Sunday of Pentecost Readings.pdf'
+            15th: '15th Sunday of Pentecost Readings.pdf'
 
     - season: 'Season 5 The Glorious Cross'
       pages:
