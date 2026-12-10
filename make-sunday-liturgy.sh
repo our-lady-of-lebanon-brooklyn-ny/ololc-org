@@ -36,20 +36,20 @@ rc='0'
   tempAnaphora="${tempDir}/anaphora.pdf"
   tempCat="${tempDir}/cat.pdf"
 
-  echo "$(date): Retrieving ${word}" >&"${fdLog}"
+  echo "$(date): Retrieving '${season}/${word}'" >&"${fdLog}"
   rclone -v --error-on-no-transfer copyto "${rclone_source}/${season}/${word}" "${tempWord}" || rc="$?"
   [[ "${rc}" != 0 ]] && exit "${rc}"
 
   readingHandle="R=${tempDir}/word.pdf"
   if [ -n "${reading}" ]; then
-    echo "$(date): Retrieving ${reading}" >&"${fdLog}"
+    echo "$(date): Retrieving '${season}/${reading}'" >&"${fdLog}"
     rclone -v --error-on-no-transfer copyto "${rclone_source}/${season}/${reading}" "${tempReading}" || rc="$?"
     [[ "${rc}" != 0 ]] && exit "${rc}"
 
     readingHandle="R=${tempReading}"
   fi
 
-  echo "$(date): Retrieving ${anaphora}" >&"${fdLog}"
+  echo "$(date): Retrieving 'Anaphora/${anaphora}'" >&"${fdLog}"
   rclone -v --error-on-no-transfer copyto "${rclone_source}/Anaphora/${anaphora}" "${tempAnaphora}" || rc="$?"
   [[ "${rc}" != 0 ]] && exit "${rc}"
 
