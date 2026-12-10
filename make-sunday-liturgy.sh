@@ -37,20 +37,20 @@ rc='0'
   tempCat="${tempDir}/cat.pdf"
 
   echo "$(date): Retrieving ${word}" >&"${fdLog}"
-  rclone --error-on-no-transfer copyto "${rclone_source}/${season}/${word}" "${tempWord}" || rc="$?"
+  rclone -v --error-on-no-transfer copyto "${rclone_source}/${season}/${word}" "${tempWord}" || rc="$?"
   [[ "${rc}" != 0 ]] && exit "${rc}"
 
   readingHandle="R=${tempDir}/word.pdf"
   if [ -n "${reading}" ]; then
     echo "$(date): Retrieving ${reading}" >&"${fdLog}"
-    rclone --error-on-no-transfer copyto "${rclone_source}/${season}/${reading}" "${tempReading}" || rc="$?"
+    rclone -v --error-on-no-transfer copyto "${rclone_source}/${season}/${reading}" "${tempReading}" || rc="$?"
     [[ "${rc}" != 0 ]] && exit "${rc}"
 
     readingHandle="R=${tempReading}"
   fi
 
   echo "$(date): Retrieving ${anaphora}" >&"${fdLog}"
-  rclone --error-on-no-transfer copyto "${rclone_source}/Anaphora/${anaphora}" "${tempAnaphora}" || rc="$?"
+  rclone -v --error-on-no-transfer copyto "${rclone_source}/Anaphora/${anaphora}" "${tempAnaphora}" || rc="$?"
   [[ "${rc}" != 0 ]] && exit "${rc}"
 
   catOptions=(
