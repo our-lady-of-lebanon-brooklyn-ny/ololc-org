@@ -1,0 +1,30 @@
+---
+title: "Christmas Novena"
+date: 2026-12-15
+publishDate: 2026-12-15
+expiryDate: 2027-01-06
+draft: false
+showHero: true
+showSummary: true
+heroStyle: basic
+summary: Spiritually prepare yourself for Christmas with Hymns, Prayers and Reflections as we Pray the Christmas Novena, Weekdays and Saturday, Dec. 15 through Dec. 23.
+---
+
+Bishop Gregory, Monsignor Dominique, Father Nadim and Subdeacon Norbert invite you to participate in our traditional Maronite Christmas Novena.
+
+The Novena will take place each evening Tuesday, December 15, through Wednesday, December 23 at 7:30 {{< pm >}}, except for Sunday when it will be done after the 11:30 {{< am >}} Divine Liturgy.
+
+{{< youtube xmyMG6JWR6A >}}
+
+---
+
+Below is some art work the children of the Cathedral have drawn after making their own reflections.
+
+{{< gallery >}}
+  {{< figure src="01.jpg" figureClass="grid-w66" caption="By Jasmine" >}}
+  {{< figure src="02.jpg" figureClass="grid-w66" caption="By Jasmine" >}}
+  {{< figure src="03.jpg" figureClass="grid-w66" caption="By Jason"   >}}
+  {{< figure src="04.jpg" figureClass="grid-w66" caption="By Mia"     >}}
+  {{< figure src="05.png" figureClass="grid-w66" caption="By Tamara"  >}}
+  {{< figure src="06.png" figureClass="grid-w66" caption="By Tony"    >}}
+{{< /gallery >}}
