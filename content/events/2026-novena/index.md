@@ -14,11 +14,19 @@ Bishop Gregory, Monsignor Dominique, Father Nadim and Subdeacon Norbert invite y
 
 The Novena will take place each evening Tuesday, December 15, through Wednesday, December 23 at 7:30 {{< pm >}}, except for Sunday when it will be done after the 11:30 {{< am >}} Divine Liturgy.
 
+<!-- Tue Dec 15 -->
 {{< youtube xmyMG6JWR6A >}}
+
+<!-- Wed Dec 16 --><!-- {{< youtube zPHnBHpJLzU >}} -->
+<!-- Thu Dec 17 --><!-- {{< youtube yRpPUytzVwA >}} -->
+<!-- Fri Dec 18 --><!-- {{< youtube jnBAmFso5iw >}} -->
+<!-- Sat Dec 19 --><!-- {{< youtube miLoBXuouPI >}} -->
+<!-- Mon Dec 21 --><!-- {{< youtube xmyMG6JWR6A >}} -->
+<!-- Tue Dec 22 --><!-- {{< youtube dLfpmPBzK4I >}} -->
 
 ---
 
-Below is some art work the children of the Cathedral have drawn after making their own reflections.
+Below is some art work the children of the Cathedral have drawn reflecting on Christmas.
 
 {{< gallery >}}
   {{< figure src="01.jpg" figureClass="grid-w66" caption="By Jasmine" >}}
