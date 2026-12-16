@@ -12,21 +12,26 @@ summary: Spiritually prepare yourself for Christmas with Hymns, Prayers and Refl
 
 Bishop Gregory, Monsignor Dominique, Father Nadim and Subdeacon Norbert invite you to participate in our traditional Maronite Christmas Novena.
 
-The Novena will take place each evening Tuesday, December 15, through Wednesday, December 23 at 7:30 {{< pm >}}, except for Sunday when it will be done after the 11:30 {{< am >}} Divine Liturgy.
+The Novena will take place each evening Tuesday, December 15, through Wednesday, December 23 at 7:30 {{< pm >}}, except for Sunday when it will be prayed after the 11:30 {{< am >}} Divine Liturgy.
 
-<!-- Tue Dec 15 -->
-{{< youtube xmyMG6JWR6A >}}
+<!-- Wed Dec 16 -->
+{{< youtube zPHnBHpJLzU >}}
 
-<!-- Wed Dec 16 --><!-- {{< youtube zPHnBHpJLzU >}} -->
 <!-- Thu Dec 17 --><!-- {{< youtube yRpPUytzVwA >}} -->
 <!-- Fri Dec 18 --><!-- {{< youtube jnBAmFso5iw >}} -->
 <!-- Sat Dec 19 --><!-- {{< youtube miLoBXuouPI >}} -->
 <!-- Mon Dec 21 --><!-- {{< youtube xmyMG6JWR6A >}} -->
 <!-- Tue Dec 22 --><!-- {{< youtube dLfpmPBzK4I >}} -->
 
+{{< button href="https://www.youtube.com/playlist?list=PLbRKcJACCSws" target="_blank" >}}
+Novena Youtube Playlist
+{{< /button >}}
+
 ---
 
 Below is some art work the children of the Cathedral have drawn reflecting on Christmas.
+
+Thanks go to Ms. Leila, the parents and children for making this year's novena such a meaninguful event.
 
 {{< gallery >}}
   {{< figure src="01.jpg" figureClass="grid-w66" caption="By Jasmine" >}}
