@@ -20,6 +20,7 @@ The Novena will take place each evening Tuesday, December 15, through Wednesday,
 <!-- Sat Dec 19 --><!-- {{< youtube miLoBXuouPI >}} -->
 <!-- Mon Dec 21 --><!-- {{< youtube xmyMG6JWR6A >}} -->
 <!-- Tue Dec 22 --><!-- {{< youtube dLfpmPBzK4I >}} -->
+<!-- Wed Dec 23 --><!-- {{< youtube DowflQn5Kts >}} -->
 
 {{< button href="https://www.youtube.com/playlist?list=PLbRKcJACCSws" target="_blank" >}}
 Novena Youtube Playlist
@@ -38,4 +39,5 @@ Thanks go to Ms. Leila, the parents and children for making this year's novena s
   {{< figure src="04.jpg" figureClass="grid-w66" caption="By Mia"     >}}
   {{< figure src="05.png" figureClass="grid-w66" caption="By Tamara"  >}}
   {{< figure src="06.png" figureClass="grid-w66" caption="By Tony"    >}}
+  {{< figure src="07.png" figureClass="grid-w66" caption="By Josef"   >}}
 {{< /gallery >}}
