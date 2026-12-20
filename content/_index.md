@@ -15,6 +15,9 @@ Located at
 Tuesday–Saturday: 10:00 {{< am >}} *(English)*  
 Sunday: 9:00 *(English)* & 11:30 {{< am >}} *(mixed Arabic and English)*
 
+## Christmas Divine Liturgies
+Midnight & 11:30 {{< am >}} *(mixed Arabic and English)*
+
 ***
 
 ## Livestream
