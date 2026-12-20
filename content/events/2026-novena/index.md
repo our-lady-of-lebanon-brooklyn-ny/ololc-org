@@ -27,7 +27,7 @@ Novena Youtube Playlist
 
 Below is some art work the children of the Cathedral have drawn reflecting on Christmas.
 
-Thanks go to Ms. Leila, the parents and children for making this year's novena such a meaninguful event.
+Thanks go to Ms. Leila, the parents and children for making this year's novena such a meaningful event.
 
 {{< gallery >}}
   {{< figure src="01.jpg" figureClass="grid-w66" caption="By Jasmine" >}}
