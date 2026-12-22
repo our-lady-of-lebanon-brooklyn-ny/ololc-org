@@ -14,10 +14,10 @@ Bishop Gregory, Monsignor Dominique, Father Nadim and Subdeacon Norbert invite y
 
 The Novena will take place each evening Tuesday, December 15, through Wednesday, December 23 at 7:30 {{< pm >}}, except for Sunday when it will be prayed after the 11:30 {{< am >}} Divine Liturgy.
 
-<!-- Mon Dec 21 -->
-{{< youtube dLfpmPBzK4I >}}
+<!-- Tue Dec 22 -->
+{{< youtube DowflQn5Kts >}}
 
-<!-- Tue Dec 22 --><!-- {{< youtube DowflQn5Kts >}} -->
+<!-- Wed Dec 23 --><!-- {{< youtube MtdAKQC8KGkE >}} -->
 
 {{< button href="https://www.youtube.com/playlist?list=PLbRKcJACCSws" target="_blank" >}}
 Novena Youtube Playlist
