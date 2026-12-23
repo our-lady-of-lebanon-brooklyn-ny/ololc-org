@@ -2,6 +2,15 @@ liturgy:
   word: 66
   anaphora: 876
 
+  feasts:
+    - output: 'static/christmas.pdf'
+      word: 76
+      reading: 'xmas'
+
+    - output: 'static/epiphany.pdf'
+      word: 107
+      reading: 'feast'
+
   word-docs:
     - season: 'Season 1 The Glorious Birth of Our Lord'
       pages:
@@ -28,6 +37,10 @@ liturgy:
 
         76:
           file: 'Glorious Birth.pdf'
+          readings-page: 9
+          readings:
+            xmas: 'Glorious Birth Dec 25.pdf'
+            after: 'Sunday after the Birth of Our Lord.pdf'
 
         87:
           file: 'Finding of the Lord in the Temple.pdf'
@@ -40,6 +53,12 @@ liturgy:
         107:
           file: 'Epiphany'
           readings-page: 9
+          readings:
+            feast: 'Feast of the Epiphany.pdf'
+            1st: '1st Sunday of the Epiphany.pdf'
+            2nd: '2nd Sunday of the Epiphany.pdf'
+            3rd: '3rd Sunday of the Epiphany.pdf'
+            4th: '4th Sunday of the Epiphany.pdf'
 
         138:
           file: 'Presentation of the Lord.pdf'
@@ -144,4 +163,4 @@ liturgy:
     897:
       file: 'Anaphora pack St. John Maron.pdf'
 
-output: "static/sunday.pdf"
+output: 'static/sunday.pdf'
