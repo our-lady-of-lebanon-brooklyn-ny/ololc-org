@@ -53,7 +53,7 @@ liturgy:
     - season: 'Season 2 The Glorious Epiphany'
       pages:
         107:
-          file: 'Epiphany'
+          file: 'Epiphany.pdf'
           readings-page: 9
           readings:
             feast: 'Feast of the Epiphany.pdf'
