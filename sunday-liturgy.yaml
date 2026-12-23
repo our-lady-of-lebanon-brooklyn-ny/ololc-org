@@ -41,9 +41,8 @@ liturgy:
           file: 'Glorious Birth.pdf'
           readings-page: 9
           readings:
-            xmas: 'Glorious Birth Dec 25.pdf'
+            xmas: 'Glorious Birth Dec. 25.pdf'
             after: 'Sunday after the Birth of Our Lord.pdf'
-            x: 'Sunday after the Birth of Our Lord.pdf XXX'
 
         87:
           file: 'Finding of the Lord in the Temple.pdf'
