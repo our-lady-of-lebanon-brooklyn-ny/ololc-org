@@ -82,7 +82,9 @@ jobs:
           set -o errexit
           set -o pipefail
 
-          yq -o json ./liturgy-pages.yq ./sunday-liturgy.yaml | ./make-sunday-liturgy.sh >"$(yq -o tsv '.output' ./sunday-liturgy.yaml)"
+          yq -o json ./liturgy-pages.yq ./sunday-liturgy.yaml | jq --compact-output . | while read line ; do
+            ./make-sunday-liturgy.sh <<<"${line}" >"$(jq --raw-output '.output' <<<"${line}")"
+          done
 
       - name: Retrieve bulletins
         env:
@@ -109,7 +111,7 @@ jobs:
           done
 
           mkdir public/doc
-          cp static/sunday.pdf public/doc
+          cp static/*.pdf public
 
       - name: Check PDF
         run: |

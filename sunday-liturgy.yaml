@@ -6,10 +6,12 @@ liturgy:
     - output: 'static/christmas.pdf'
       word: 76
       reading: 'xmas'
+      anaphora: 754
 
     - output: 'static/epiphany.pdf'
       word: 107
       reading: 'feast'
+      anaphora: 856
 
   word-docs:
     - season: 'Season 1 The Glorious Birth of Our Lord'
@@ -41,6 +43,7 @@ liturgy:
           readings:
             xmas: 'Glorious Birth Dec 25.pdf'
             after: 'Sunday after the Birth of Our Lord.pdf'
+            x: 'Sunday after the Birth of Our Lord.pdf XXX'
 
         87:
           file: 'Finding of the Lord in the Temple.pdf'
@@ -163,4 +166,4 @@ liturgy:
     897:
       file: 'Anaphora pack St. John Maron.pdf'
 
-output: 'static/sunday.pdf'
+  output: 'static/sunday.pdf'
