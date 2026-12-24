@@ -6,7 +6,7 @@ liturgy:
     - output: 'static/christmas.pdf'
       word: 76
       reading: 'xmas'
-      anaphora: 754
+      anaphora: 876
 
     - output: 'static/epiphany.pdf'
       word: 107
