@@ -22,61 +22,156 @@ declare -r -x fdLog
 
 rclone_source="${RCLONE_CONNECTION:-b2}:ololc-bucket/website/liturgy"
 tempDir="$(mktemp -d)"
+workDir="$(mktemp -d)"
+jsonInput="$(mktemp)"
+
+jq . >"${jsonInput}"
+
+liturgy_assignments () {
+  jq --raw-output '
+     def seasonFile ($prop): 
+       (
+           select ( .[$prop] )
+         | "\(.season)/\(.[$prop])"
+       ) // ""
+     ;
+
+      {
+        word:          seasonFile("word-file"),
+	reading:       seasonFile("reading-file"),
+	readingInsert: ( .["reading-page"] // "" ),
+	preAnaphora:   seasonFile("pre-anaphora-file"),
+	anaphora:      ( "Anaphora/\( .["anaphora-file"] )" ),
+	output:        ( .output )
+      }
+    | to_entries
+    | map( "\( .key )=\( .value | @sh )" )
+    | join( " " )
+  ' "${jsonInput}" 
+}
+
 rc='0'
+echo "$(date): Retrieving liturgy files from ${rclone_source}" >&"${fdLog}"
 (
-  eval "set -- $(jq --raw-output '[.season, .["word-file"], (.["reading-file"] // ""), (.["reading-page"] // ""), .["anaphora-file"]] | @sh' )"
-  season="$1"
-  word="$2"
-  reading="$3"
-  readingInsert="$4"
-  anaphora="$5"
+  liturgy_assignments \
+  | while read -r line ; do
+      eval ${line}
+      echo "${word}"
+      echo "${reading}"
+      echo "${preAnaphora}"
+      echo "${anaphora}"
+    done \
+  | grep -v '^$' \
+  | sort \
+  | uniq \
+  | rclone -v --error-on-no-transfer --files-from-raw - copy "${rclone_source}" "${tempDir}"
+)
 
-  tempWord="${tempDir}/word.pdf"
-  tempReading="${tempDir}/reading.pdf"
-  tempAnaphora="${tempDir}/anaphora.pdf"
-  tempCat="${tempDir}/cat.pdf"
+echo "$(date): Combining files" >&"${fdLog}"
+(
+  tempCat="${workDir}/cat.pdf"
+  liturgy_assignments \
+  | while read -r line ; do
+     eval ${line}
 
-  echo "$(date): Retrieving '${season}/${word}'" >&"${fdLog}"
-  rclone -v --error-on-no-transfer copyto "${rclone_source}/${season}/${word}" "${tempWord}" || rc="$?"
-  [[ "${rc}" != 0 ]] && exit "${rc}"
+     rc='0'
 
-  readingHandle="R=${tempDir}/word.pdf"
-  if [ -n "${reading}" ]; then
-    echo "$(date): Retrieving '${season}/${reading}'" >&"${fdLog}"
-    rclone -v --error-on-no-transfer copyto "${rclone_source}/${season}/${reading}" "${tempReading}" || rc="$?"
-    [[ "${rc}" != 0 ]] && exit "${rc}"
+     rm -f "${workDir}/*.pdf"
+     cp "${tempDir}/${word}" "${workDir}/word.pdf"
+     [ -n "${reading}" ] && cp "${tempDir}/${reading}" "${workDir}/reading.pdf"
+     [ -n "${preAnaphora}" ] && cp "${tempDir}/${preAnaphora}" "${workDir}/preAnaphora.pdf"
+     cp "${tempDir}/${anaphora}" "${workDir}/anaphora.pdf"
 
-    readingHandle="R=${tempReading}"
-  fi
+     handles=(
+       "W=${workDir}/word.pdf"
+       $( [ -n "${reading}" ] && echo "R=${workDir}/reading.pdf" )
+       $( [ -n "${preAnaphora}" ] && echo "P=${workDir}/preAnaphora.pdf" )
+       "A=${workDir}/anaphora.pdf"
+     )
 
-  echo "$(date): Retrieving 'Anaphora/${anaphora}'" >&"${fdLog}"
-  rclone -v --error-on-no-transfer copyto "${rclone_source}/Anaphora/${anaphora}" "${tempAnaphora}" || rc="$?"
-  [[ "${rc}" != 0 ]] && exit "${rc}"
+     catOptions=(
+       $(
+         if [ -n "${readingInsert}" ]; then
+           echo "W1-$(( readingInsert ))"
+	   echo 'R'
+           echo "W$(( readingInsert +1 ))-end"
+         else
+           echo 'W'
+         fi
+       )
+       $(
+         if [ -n "${preAnaphora}" ]; then
+	   echo 'P'
+         fi
+       )
+       'A'
+     )
 
-  catOptions=(
-    $(
-        if [ -n "${readingInsert}" ]; then
-          echo "W1-$(( readingInsert ))"
-	  echo "R"
-	  echo "W$(( readingInsert +1 ))-end"
-        else
-	  echo 'W'
-	fi
-    )
-    'A'
-  )
+     echo "$(date): Creating ${output}" >&"${fdLog}"
 
-  echo "$(date): Combining files" >&"${fdLog}"
-  pdftk "W=${tempWord}" "${readingHandle}" "A=${tempAnaphora}" cat "${catOptions[@]}" output "${tempCat}" || rc="$?"
-  [[ "${rc}" != 0 ]] && exit "${rc}"
+     (
+       function offsetBookmarks {
+         local pdf="$1"
+	 local offset="$2"
 
-  pdftk "${tempCat}" update_info \
-    <(
-      pdftk "${tempWord}" dump_data | grep --after-context=1 'InfoKey: Title'
-      pdftk "${tempCat}" dump_data | grep -E '^Info|Bookmark'
-    ) \
-    output -
+           pdftk "${pdf}" dump_data \
+         | grep '^Bookmark' \
+         | awk -v offset="${offset}" '
+             /BookmarkPageNumber:/ {
+               print $1, ( $2 + offset )
+               next
+             }
+
+             {
+               print $0
+             }
+           '
+       }
+
+       declare -A pageCounts
+       pageCounts[reading]=0
+       pageCounts[preAnaphora]=0
+       for pdfFile in "${workDir}"/*.pdf; do
+         pdfName="$( basename "${pdfFile}" | sed -e 's/.pdf$//' )"
+         pageCounts[${pdfName}]="$(
+           pdftk "${pdfFile}" dump_data | sed --quiet '/^NumberOfPages:/ { s/.*: // ; p }'
+         )"
+       done
+
+       for subscript in ${!pageCounts[*]}; do
+         echo "$(date): PDF of ${subscript} has ${pageCounts[$subscript]} pages."
+       done >&"${fdLog}"
+
+       # pdftk "${workDir}/word.pdf" dump_data | grep --after-context=1 'InfoKey: Title'
+       pdftk "${workDir}/word.pdf" dump_data | grep -E '^Info|Bookmark'
+       if [ -n "${preAnaphora}" ]; then
+         offsetBookmarks "${workDir}/preAnaphora.pdf" $(( pageCounts[word] + pageCounts[reading] ))
+       fi
+       offsetBookmarks "${workDir}/anaphora.pdf" $(( pageCounts[word] + pageCounts[reading] + pageCounts[preAnaphora] ))
+     ) > "${workDir}/meta.txt"
+
+     pdftk "${handles[@]}" cat "${catOptions[@]}" output "${tempCat}" || rc="$?"
+     [[ "${rc}" != 0 ]] && exit "${rc}"
+
+     (
+       echo "$(date): Metadata updates for ${output}:"
+       cat -n "${workDir}/meta.txt"
+       echo
+     ) >&"${fdLog}"
+
+     pdftk "${tempCat}" update_info "${workDir}/meta.txt" output "${output}"
+     rc="$?"
+     [[ "${rc}" != 0 ]] && exit "${rc}"
+
+     (
+       for x in "${output}" ; do
+         echo "$(date): New metadata from ${x}"
+         pdftk "${x}" dump_data | grep -E '^Info|Bookmark' | cat -n
+	 echo
+       done
+       echo
+     ) >&"${fdLog}"
+    done
 ) || rc="$?"
-
-rm -r "${tempDir}"
+rm -r "${tempDir}" "${workDir}"
 exit "${rc}"

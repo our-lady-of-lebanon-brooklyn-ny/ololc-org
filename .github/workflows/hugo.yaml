@@ -78,13 +78,11 @@ jobs:
         env:
           RCLONE_CONNECTION: ":b2,account='${{secrets.RCLONE_CONFIG_B2_ACCOUNT}}',key='${{secrets.RCLONE_CONFIG_B2_KEY}}'"
         run: |
-          # Create sunday.pdf
+          # Create sunday.pdf and PDF files for feast days
           set -o errexit
           set -o pipefail
 
-          yq -o json ./liturgy-pages.yq ./sunday-liturgy.yaml | jq --compact-output . | while read line ; do
-            ./make-sunday-liturgy.sh <<<"${line}" >"$(jq --raw-output '.output' <<<"${line}")"
-          done
+          yq -o json ./liturgy-pages.yq ./sunday-liturgy.yaml | ./make-sunday-liturgy.sh
 
       - name: Retrieve bulletins
         env:
