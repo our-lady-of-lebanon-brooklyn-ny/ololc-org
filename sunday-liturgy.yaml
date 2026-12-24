@@ -7,7 +7,7 @@ liturgy:
       word: 76
       reading: 'xmas'
       anaphora: 876
-      pre-anaphora: 'novena-pictures-2026.pdf'
+      pre-anaphora-file: 'novena-pictures-2026.pdf'
 
     - output: 'static/epiphany.pdf'
       word: 107

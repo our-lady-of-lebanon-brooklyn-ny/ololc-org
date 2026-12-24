@@ -3,7 +3,7 @@
      .liturgy,
      .liturgy.feasts[]
    )
-| pick ( ["output", "word", "reading", "anaphora", "pre-anaphora" ] ) as $daySpec
+| pick ( ["output", "word", "reading", "anaphora", "pre-anaphora-file" ] ) as $daySpec
 | $daySpec
 | ( $root.word-docs[] | select ( .pages[$daySpec.word] )) as $season
 | $season.pages[$daySpec.word] as $wordDoc
@@ -19,4 +19,4 @@
 | .anaphora-file = $anaphoraDoc.file
 | ( select ( $wordDoc.readings-page ) | .reading-page ) = $wordDoc.readings-page
 | ( select ( $reading ) | .reading-file ) = $reading
-| ( select ( $daySpec.pre-anaphora ) | .pre-anaphora ) = $daySpec.pre-anaphora
+| ( select ( $daySpec.pre-anaphora-file ) | .pre-anaphora-file ) = $daySpec.pre-anaphora-file
