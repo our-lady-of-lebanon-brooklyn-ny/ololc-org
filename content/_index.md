@@ -18,6 +18,8 @@ Sunday: 9:00 *(English)* & 11:30 {{< am >}} *(mixed Arabic and English)*
 ## Christmas Divine Liturgies
 Midnight & 11:30 {{< am >}} *(mixed Arabic and English)*
 
+[Divine Liturgy Text (Christmas)](christmas.pdf)
+
 ***
 
 ## Livestream
