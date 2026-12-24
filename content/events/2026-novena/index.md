@@ -17,7 +17,8 @@ The Novena will take place each evening Tuesday, December 15, through Wednesday,
 <!-- Wed Dec 23 -->
 {{< youtube MtdAKQC8KGkE >}}
 
-All of this year's Novena prayers and reflections can be found here:
+This year's Novena prayers and reflections can be found here:
+
 {{< button href="https://www.youtube.com/playlist?list=PLbRKcJACCSws" target="_blank" >}}
 Novena Youtube Playlist
 {{< /button >}}
