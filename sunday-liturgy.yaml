@@ -45,6 +45,7 @@ liturgy:
           readings:
             xmas: 'Glorious Birth Dec. 25.pdf'
             after: 'Sunday after the Birth of Our Lord.pdf'
+            hebrews-matthew: 'Sunday after the Birth of Our Lord 2020.pdf'
 
         87:
           file: 'Finding of the Lord in the Temple.pdf'
