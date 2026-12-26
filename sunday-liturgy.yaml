@@ -1,6 +1,6 @@
 liturgy:
-  word: 66
-  anaphora: 876
+  word: 76
+  anaphora: 754
 
   feasts:
     - output: 'static/christmas.pdf'
