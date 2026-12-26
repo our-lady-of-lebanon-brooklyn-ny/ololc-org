@@ -1,7 +1,7 @@
 liturgy:
   word: 76
   anaphora: 754
-  reading: 'hebrews-matthew'
+  reading: 'word-incarnate'
       
   feasts:
     - output: 'static/christmas.pdf'
@@ -45,7 +45,8 @@ liturgy:
           readings:
             xmas: 'Glorious Birth Dec. 25.pdf'
             after: 'Sunday after the Birth of Our Lord.pdf'
-            hebrews-matthew: 'Sunday after the Birth of Our Lord 2020.pdf'
+            st-stephen: 'Sunday after the Birth of Our Lord 2020.pdf'
+            word-incarnate: 'Word Incarnate readings.pdf'
 
         87:
           file: 'Finding of the Lord in the Temple.pdf'
