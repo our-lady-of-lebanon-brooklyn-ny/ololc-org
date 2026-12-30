@@ -10,6 +10,10 @@ liturgy:
       anaphora: 876
       pre-anaphora-file: 'novena-pictures-2026.pdf'
 
+    - output: 'static/newyear.pdf'
+      word: 97
+      anaphora: 774
+
     - output: 'static/epiphany.pdf'
       word: 107
       reading: 'feast'
