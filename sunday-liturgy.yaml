@@ -18,6 +18,13 @@ liturgy:
       word: 107
       reading: 'feast'
       anaphora: 876
+      pre-anaphora-file: 'Blessing of the Epiphany Water.pdf'
+
+    - output: 'static/monday.pdf'
+      word: 186
+      reading: 'ash-monday'
+      anaphora: 856
+      pre-anaphora-file: 'Blessing and Distribution of the Ashes.pdf'
 
   word-docs:
     - season: 'Season 1 The Glorious Birth of Our Lord'
@@ -86,6 +93,11 @@ liturgy:
           file: 'Faithful Departed Liturgy.pdf'
           # Reading included in pdf
 
+    - season: 'Season 3 Great Left, Passion Week, Glorious Resurrection'
+      pages:
+        186:
+          file: 'First Week Day Cycle Ash Monday Liturgy.pdf'
+      
     - season: 'Season 4 Glorious Pentecost'
       pages:
         406:
