@@ -15,12 +15,10 @@ Located at
 Tuesday–Saturday: 10:00 {{< am >}} *(English)*  
 Sunday: 9:00 *(English)* & 11:30 {{< am >}} *(mixed Arabic and English)*
 
-## New Year Day Divine Liturgy
+## New Year's Day Divine Liturgy
 11:30 {{< am >}} *(mixed Arabic and English)*
 
-<!--
-[Divine Liturgy Text (Christmas)](christmas.pdf)
--->
+[Divine Liturgy Text (New Year's Day)](newyear.pdf)
 
 ***
 
