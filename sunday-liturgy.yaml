@@ -93,7 +93,7 @@ liturgy:
           file: 'Faithful Departed Liturgy.pdf'
           # Reading included in pdf
 
-    - season: 'Season 3 Great Left, Passion Week, Glorious Resurrection'
+    - season: 'Season 3 Great Lent, Passion Week, Glorious Resurrection'
       pages:
         186:
           file: 'First Week Day Cycle Ash Monday Liturgy.pdf'
