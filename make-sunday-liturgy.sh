@@ -51,8 +51,10 @@ liturgy_assignments () {
 }
 
 rc='0'
+echo '::group::Retrieve PDF files' >&"${fdLog}"
 echo "$(date): Retrieving liturgy files from ${rclone_source}" >&"${fdLog}"
 (
+  exec {fdErr}>&2
   liturgy_assignments \
   | while read -r line ; do
       eval ${line}
@@ -64,19 +66,23 @@ echo "$(date): Retrieving liturgy files from ${rclone_source}" >&"${fdLog}"
   | grep -v '^$' \
   | sort \
   | uniq \
-  | rclone -v --error-on-no-transfer --files-from-raw - copy "${rclone_source}" "${tempDir}"
+  | rclone -v --error-on-no-transfer --files-from-raw - copy "${rclone_source}" "${tempDir}" 2> >(
+      (
+        grep -v 'Config file .* not found - using defaults$' | grep -v '(too short) - ignoring$'
+      ) >&"${fdErr}"
+    )
 )
+echo '::endgroup::' >&"${fdLog}"
 
 echo "$(date): Combining files" >&"${fdLog}"
 (
-  tempCat="${workDir}/cat.pdf"
   liturgy_assignments \
   | while read -r line ; do
      eval ${line}
 
      rc='0'
 
-     rm -f "${workDir}/*.pdf"
+     rm -f "${workDir}"/*
      cp "${tempDir}/${word}" "${workDir}/word.pdf"
      [ -n "${reading}" ] && cp "${tempDir}/${reading}" "${workDir}/reading.pdf"
      [ -n "${preAnaphora}" ] && cp "${tempDir}/${preAnaphora}" "${workDir}/preAnaphora.pdf"
@@ -107,7 +113,7 @@ echo "$(date): Combining files" >&"${fdLog}"
        'A'
      )
 
-     echo "$(date): Creating ${output}" >&"${fdLog}"
+     echo "::group::Creating ${output}" >&"${fdLog}"
 
      (
        function offsetBookmarks {
@@ -142,7 +148,6 @@ echo "$(date): Combining files" >&"${fdLog}"
          echo "$(date): PDF of ${subscript} has ${pageCounts[$subscript]} pages."
        done >&"${fdLog}"
 
-       # pdftk "${workDir}/word.pdf" dump_data | grep --after-context=1 'InfoKey: Title'
        pdftk "${workDir}/word.pdf" dump_data | grep -E '^Info|Bookmark'
        if [ -n "${preAnaphora}" ]; then
          offsetBookmarks "${workDir}/preAnaphora.pdf" $(( pageCounts[word] + pageCounts[reading] ))
@@ -150,6 +155,7 @@ echo "$(date): Combining files" >&"${fdLog}"
        offsetBookmarks "${workDir}/anaphora.pdf" $(( pageCounts[word] + pageCounts[reading] + pageCounts[preAnaphora] ))
      ) > "${workDir}/meta.txt"
 
+     tempCat="${workDir}/cat.pdf"
      pdftk "${handles[@]}" cat "${catOptions[@]}" output "${tempCat}" || rc="$?"
      [[ "${rc}" != 0 ]] && exit "${rc}"
 
@@ -171,7 +177,9 @@ echo "$(date): Combining files" >&"${fdLog}"
        done
        echo
      ) >&"${fdLog}"
-    done
+
+     echo '::endgroup::'
+   done
 ) || rc="$?"
 rm -r "${tempDir}" "${workDir}"
 exit "${rc}"
